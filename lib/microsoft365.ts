@@ -133,7 +133,11 @@ export async function graphGetCollection<T>(token: string, pathOrUrl: string) {
   let nextUrl: string | undefined = pathOrUrl;
 
   while (nextUrl) {
-    const payload = await graphGet<{ value?: T[]; "@odata.nextLink"?: string }>(token, nextUrl);
+    const currentUrl: string = nextUrl;
+    const payload: { value?: T[]; "@odata.nextLink"?: string } = await graphGet<{
+      value?: T[];
+      "@odata.nextLink"?: string;
+    }>(token, currentUrl);
     items.push(...(payload.value ?? []));
     nextUrl = payload["@odata.nextLink"];
   }

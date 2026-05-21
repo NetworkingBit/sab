@@ -23,7 +23,7 @@ function statusFor(values: (number | null)[]): StatusLevel {
   if (values.every((value) => value === null)) {
     return "Not available";
   }
-  const totalRisk = values.reduce((sum, value) => sum + (value ?? 0), 0);
+  const totalRisk = values.reduce<number>((sum, value) => sum + (value ?? 0), 0);
   if (totalRisk >= 10) return "Critical";
   if (totalRisk > 0) return "Needs Review";
   return "Healthy";
