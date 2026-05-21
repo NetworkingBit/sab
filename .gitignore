@@ -1,0 +1,9 @@
+.next/
+node_modules/
+out/
+dist/
+*.log
+tsconfig.tsbuildinfo
+.env
+.env.*
+!.env.example
